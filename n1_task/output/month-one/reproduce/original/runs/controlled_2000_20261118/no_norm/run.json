@@ -1,0 +1,86 @@
+{
+  "config": {
+    "model": {
+      "vocab_size": 257,
+      "context": 128,
+      "width": 384,
+      "heads": 6,
+      "layers": 6,
+      "expansion": 4,
+      "residual": true,
+      "norm": false,
+      "position": true
+    },
+    "train": {
+      "seed": 2026,
+      "batch_size": 4,
+      "accumulation": 4,
+      "steps": 2000,
+      "learning_rate": 0.0003,
+      "min_lr": 3e-05,
+      "warmup": 100,
+      "weight_decay": 0.1,
+      "clip": 1.0,
+      "eval_interval": 100,
+      "eval_batches": 8
+    }
+  },
+  "variant": "no_norm",
+  "device": "mps",
+  "parameters": 10894080,
+  "python": "3.15.2 (v3.15.2:5e58eaad7c5, Oct 25 2026, 14:19:34) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "data_manifest": {
+    "tokenizer": "utf8-byte-v1+eos256",
+    "vocab_size": 257,
+    "provenance": {
+      "source": "TinyStories-prefix-subset",
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "license": "CDLA-Sharing-1.0",
+      "license_url": "https://cdla.dev/sharing-1-0/",
+      "train": {
+        "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-train.txt",
+        "downloaded_bytes": 2097152,
+        "prefix_sha256": "5352b299dcb1a32898b2d779b145b5a05f3e1265953fd21c264c9f9f9c9ae33d"
+      },
+      "val": {
+        "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-valid.txt",
+        "downloaded_bytes": 524288,
+        "prefix_sha256": "a32393564f7216d5dc32f16f9c30f8a3cf444ead3c2ac0167842083acb1af7ca"
+      },
+      "changes": "prefix only; incomplete trailing story dropped; exact dedup; UTF-8 bytes + EOS"
+    },
+    "splits": {
+      "train": {
+        "tokens": 2062181,
+        "stories": 2316,
+        "duplicates_or_empty_removed": 0,
+        "sha256": "dfcd47dbd54b457d78c0e68e276a3db427ac52de034c209aba714aca2b3424d0"
+      },
+      "val": {
+        "tokens": 514415,
+        "stories": 640,
+        "duplicates_or_empty_removed": 0,
+        "sha256": "8b5c15851d4352f9895bcf0fc49f7a2807bcfafdf7da3bee4660b9349751b878"
+      }
+    }
+  },
+  "source_hashes": {
+    "ablate.py": "ee2d1412d08b1f224d3c66bdc48e60ae292a4ae01f12deacb2cb09f63021a45e",
+    "checks.py": "59c09ee468d5834fc0c86b1937dfcafefc90e6afd7c527704cc4a30524b3f15c",
+    "data.py": "0db73f038404cf18c28323d3b2289ff3b54e9afa507471e8ecda2fa8db5bd15c",
+    "integration_checks.py": "45caccf7f4a0e9b613ed6e81b393d00c96b90fb33add47b608663fee1c869d7a",
+    "model.py": "18a099989e0a7c3a31ee5d37afa48da9b540cd491cbbfda66e1fa5d692ee51ef",
+    "plot.py": "48c6414ed5f61014e62ee4802243fa3cb4a286a73efff001dd882a0a143fc44c",
+    "run_smoke.py": "efeee66a5c5a72ac1bb7b9ede172fe1713a264e347d9bec616bd0b4f2a24d8f1",
+    "sample.py": "35be3c74b7ba1f09d36abb883f21bae265a2e525889585c953ad625fcdabb9d6",
+    "tokenizer.py": "c81c33a8f6c732675315a2ee9ae62f564b5dd691797858f779827812f2a432d8",
+    "train.py": "b4a4c85c44c93a0fea2a6ac4b2b38be7b9811bddf11c82638e95d0fd8de6fe38"
+  },
+  "max_seconds": 579.6310383751988,
+  "resume": null,
+  "planned_training_tokens": 4096000,
+  "evidence_owner": "assistant-run; not user Gate"
+}

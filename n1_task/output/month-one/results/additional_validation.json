@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "baseline",
+    "val_loss": 1.0556617453694344,
+    "window_seed": 8917,
+    "eval_batches": 64,
+    "batch_size": 4,
+    "tokens_evaluated": 32768,
+    "note": "same additional validation windows for all models; not independent test data"
+  },
+  {
+    "variant": "no_residual",
+    "val_loss": 3.06194506958127,
+    "window_seed": 8917,
+    "eval_batches": 64,
+    "batch_size": 4,
+    "tokens_evaluated": 32768,
+    "note": "same additional validation windows for all models; not independent test data"
+  },
+  {
+    "variant": "no_norm",
+    "val_loss": 1.392707720398903,
+    "window_seed": 8917,
+    "eval_batches": 64,
+    "batch_size": 4,
+    "tokens_evaluated": 32768,
+    "note": "same additional validation windows for all models; not independent test data"
+  },
+  {
+    "variant": "no_position",
+    "val_loss": 1.1847682166844606,
+    "window_seed": 8917,
+    "eval_batches": 64,
+    "batch_size": 4,
+    "tokens_evaluated": 32768,
+    "note": "same additional validation windows for all models; not independent test data"
+  }
+]

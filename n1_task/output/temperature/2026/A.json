@@ -1,0 +1,14 @@
+{
+  "temperature": 1,
+  "checkpoint_sha256": "5d22c84b38578895456e664d1f9cd1a55415171433810f3eda5db036005afe63",
+  "step310": {
+    "val_loss": 2.2929202914237976,
+    "mean_top_weight": 0.11204516887664795,
+    "share_over_90": 0.00390625
+  },
+  "step360": {
+    "val_loss": 2.254380412399769,
+    "mean_top_weight": 0.11317983269691467,
+    "share_over_90": 0.0026041667442768812
+  }
+}

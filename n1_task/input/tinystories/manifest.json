@@ -1,0 +1,35 @@
+{
+  "tokenizer": "utf8-byte-v1+eos256",
+  "vocab_size": 257,
+  "provenance": {
+    "source": "TinyStories-prefix-subset",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "license": "CDLA-Sharing-1.0",
+    "license_url": "https://cdla.dev/sharing-1-0/",
+    "train": {
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-train.txt",
+      "downloaded_bytes": 2097152,
+      "prefix_sha256": "5352b299dcb1a32898b2d779b145b5a05f3e1265953fd21c264c9f9f9c9ae33d"
+    },
+    "val": {
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-valid.txt",
+      "downloaded_bytes": 524288,
+      "prefix_sha256": "a32393564f7216d5dc32f16f9c30f8a3cf444ead3c2ac0167842083acb1af7ca"
+    },
+    "changes": "prefix only; incomplete trailing story dropped; exact dedup; UTF-8 bytes + EOS"
+  },
+  "splits": {
+    "train": {
+      "tokens": 2062181,
+      "stories": 2316,
+      "duplicates_or_empty_removed": 0,
+      "sha256": "dfcd47dbd54b457d78c0e68e276a3db427ac52de034c209aba714aca2b3424d0"
+    },
+    "val": {
+      "tokens": 514415,
+      "stories": 640,
+      "duplicates_or_empty_removed": 0,
+      "sha256": "8b5c15851d4352f9895bcf0fc49f7a2807bcfafdf7da3bee4660b9349751b878"
+    }
+  }
+}

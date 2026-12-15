@@ -1,0 +1,53 @@
+{
+  "step": 310,
+  "metrics": {
+    "val_loss": 2.2950028851628304,
+    "mean_top_weight": 0.10993800312280655,
+    "share_over_90": 0.0052083334885537624
+  },
+  "checkpoint_sha256": "0f74a7e10bd0f96398b85ca1736fca46f2cde802f20aba9ba1265aad46378e5b",
+  "config": {
+    "model": {
+      "vocab_size": 257,
+      "context": 128,
+      "width": 384,
+      "heads": 6,
+      "layers": 6,
+      "expansion": 4,
+      "residual": true,
+      "norm": false,
+      "position": true
+    },
+    "train": {
+      "seed": 2027,
+      "batch_size": 4,
+      "accumulation": 4,
+      "steps": 2000,
+      "learning_rate": 0.0003,
+      "min_lr": 3e-05,
+      "warmup": 100,
+      "weight_decay": 0.1,
+      "clip": 1.0,
+      "eval_interval": 100,
+      "eval_batches": 8
+    }
+  },
+  "data": {
+    "train": {
+      "tokens": 2062181,
+      "stories": 2316,
+      "duplicates_or_empty_removed": 0,
+      "sha256": "dfcd47dbd54b457d78c0e68e276a3db427ac52de034c209aba714aca2b3424d0"
+    },
+    "val": {
+      "tokens": 514415,
+      "stories": 640,
+      "duplicates_or_empty_removed": 0,
+      "sha256": "8b5c15851d4352f9895bcf0fc49f7a2807bcfafdf7da3bee4660b9349751b878"
+    }
+  },
+  "val_seed": 20261120,
+  "val_windows": 128,
+  "device": "mps",
+  "torch": "2.15.0"
+}

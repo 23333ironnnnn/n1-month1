@@ -1,0 +1,24 @@
+device=mps parameters=10,894,080 planned_tokens=4,096,000
+data=TinyStories-prefix-subset variant=no_residual
+step=0 tokens=0 train=5.6406 val=5.6487 lr=0
+step=100 tokens=204800 train=3.0921 val=3.0600 lr=0.0003
+step=200 tokens=409600 train=3.0911 val=3.0544 lr=0.000298159
+step=300 tokens=614400 train=3.0869 val=3.0546 lr=0.000292685
+step=400 tokens=819200 train=3.0938 val=3.0581 lr=0.000283729
+step=500 tokens=1024000 train=3.0867 val=3.0533 lr=0.000271534
+step=600 tokens=1228800 train=3.0856 val=3.0502 lr=0.000256433
+step=700 tokens=1433600 train=3.0849 val=3.0552 lr=0.000238838
+step=800 tokens=1638400 train=3.0840 val=3.0521 lr=0.000219229
+step=900 tokens=1843200 train=3.0856 val=3.0496 lr=0.000198141
+step=1000 tokens=2048000 train=3.0868 val=3.0517 lr=0.000176148
+step=1100 tokens=2252800 train=3.0826 val=3.0512 lr=0.000153852
+step=1200 tokens=2457600 train=3.0845 val=3.0500 lr=0.000131859
+step=1300 tokens=2662400 train=3.0838 val=3.0507 lr=0.000110771
+step=1400 tokens=2867200 train=3.0857 val=3.0494 lr=9.1162e-05
+step=1500 tokens=3072000 train=3.0837 val=3.0494 lr=7.3567e-05
+step=1600 tokens=3276800 train=3.0837 val=3.0486 lr=5.8466e-05
+step=1700 tokens=3481600 train=3.0833 val=3.0494 lr=4.6271e-05
+step=1800 tokens=3686400 train=3.0827 val=3.0498 lr=3.73147e-05
+step=1900 tokens=3891200 train=3.0833 val=3.0499 lr=3.18412e-05
+step=2000 tokens=4096000 train=3.0838 val=3.0498 lr=3e-05
+{"completed_steps": 2000, "tokens_seen": 4096000, "stop_reason": "completed", "elapsed_seconds": 308.1838670419529, "training_seconds": 302.6375589016825, "training_tokens_per_second": 13534.341259112067, "note": "速度仅含训练步骤，不含评估/保存/生成；短程结果不等于语言能力或 Gate", "mps_memory_bytes_after_training": {"tensor_allocated": 189879552, "driver_allocated_including_cache": 346750976, "recommended_max": 26800603136, "note": "结束时快照，不是峰值内存"}}

@@ -1,0 +1,13 @@
+{
+  "same_data": true,
+  "same_code": true,
+  "same_seed_and_training_config": true,
+  "single_config_flag_changed_per_ablation": true,
+  "same_device": true,
+  "same_parameter_count": true,
+  "identical_lr_and_token_trajectories": true,
+  "steps_per_run": 2000,
+  "tokens_per_run": 4096000,
+  "reused_baseline": "runs/baseline_2000_20261118",
+  "interpretation_limit": "single seed; fixed sampled validation windows; no universal ranking inferred"
+}

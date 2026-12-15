@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "initial_state_sha256": "e775dfc7521211e82073fc916810178a0c9f7cb6f38fd2c57bc96ef37e68010a",
+    "parameters": 10894080
+  },
+  "no_residual": {
+    "initial_state_sha256": "e775dfc7521211e82073fc916810178a0c9f7cb6f38fd2c57bc96ef37e68010a",
+    "parameters": 10894080
+  },
+  "no_norm": {
+    "initial_state_sha256": "e775dfc7521211e82073fc916810178a0c9f7cb6f38fd2c57bc96ef37e68010a",
+    "parameters": 10894080
+  },
+  "no_position": {
+    "initial_state_sha256": "e775dfc7521211e82073fc916810178a0c9f7cb6f38fd2c57bc96ef37e68010a",
+    "parameters": 10894080
+  }
+}

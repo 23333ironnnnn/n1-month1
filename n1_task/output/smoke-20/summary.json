@@ -1,0 +1,15 @@
+{
+  "completed_steps": 20,
+  "tokens_seen": 10240,
+  "stop_reason": "completed",
+  "elapsed_seconds": 1.7015981674194336,
+  "training_seconds": 0.7256396641023457,
+  "training_tokens_per_second": 14111.687255502242,
+  "note": "速度仅含训练步骤，不含评估/保存/生成；短程结果不等于语言能力或 Gate",
+  "mps_memory_bytes_after_training": {
+    "tensor_allocated": 184112384,
+    "driver_allocated_including_cache": 304807936,
+    "recommended_max": 26800603136,
+    "note": "结束时快照，不是峰值内存"
+  }
+}

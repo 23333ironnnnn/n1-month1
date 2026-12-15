@@ -4,6 +4,8 @@
 
 [实验与 AI 使用报告（PDF，2 页）](Month1-Report.pdf)　　[模型结构](n1_task/model.py#L96)　　[训练流程](n1_task/train.py#L22)　　[验证损失原始数据](n1_task/output/month-one/results/comparison.csv)
 
+[下载完整项目包（含权重，578 MiB）](https://github.com/23333ironnnnn/n1-month1/releases/download/month1-final/Month-One-Submission.zip)　　[五项复核索引](n1_task/output/month-one/gate-guide.md)　　[复现说明](n1_task/output/month-one/reproduce/README.md)
+
 同样训练 2,000 步，去掉哪个组件对预测影响最大？我在 TinyStories 故事子集上比较了四组模型。**去掉残差连接后，验证损失从完整模型的 1.1017 升到 3.0498，变化最大。**
 
 ![四组模型每隔 100 步记录的验证损失](n1_task/output/month-one/figures/04_all_runs.png)
@@ -61,3 +63,10 @@
 我亲自运行了 20 步短测，修订了模型架构手绘图，提出温度对照的预测并修改 B 组配置。短测每步只用一小批，共 10,240 个预测目标。
 
 我使用 ChatGPT 和 Codex 辅助阅读和实现代码。AI 助手参与执行 2,000 步基线训练、三组消融和温度实验，整理日志、图表及报告。相关材料包括[基线配置](n1_task/configs/baseline.json)、[验证记录](n1_task/output/month-one/results/baseline-evals.csv)和[遮罩与梯度检查](n1_task/docs/checks.txt)。
+
+## 复核材料
+
+- [训练和验证数据](n1_task/input/README.md) · [手绘模型架构](n1_task/docs/architecture.jpg) · [逐步训练日志](n1_task/output/base/metrics.csv) · [四组模型的记录](n1_task/output/month-one/results/checkpoints.csv)
+- [20 步短测](n1_task/output/smoke-20/metrics.csv) · [温度实验说明](n1_task/reports/technical-note.md) · [实验原始代码](n1_task/output/month-one/reproduce/original) · [绘图脚本](n1_task/output/month-one/reproduce/figures.py)
+
+如需加载权重或对照续写样例，请下载 [Month-One-Submission.zip](https://github.com/23333ironnnnn/n1-month1/releases/download/month1-final/Month-One-Submission.zip)，解压后打开 `n1_task/README.md`。7 份权重与训练断点随项目包提供。直接克隆仓库或使用 GitHub 自动生成的 Source code 压缩包均不含权重。
