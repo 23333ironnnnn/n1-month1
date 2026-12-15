@@ -1,0 +1,7 @@
+{
+  "model": {"vocab_size": 257, "context": 128, "width": 384, "heads": 6, "layers": 6,
+            "expansion": 4, "residual": true, "norm": true, "position": true},
+  "train": {"seed": 2026, "batch_size": 4, "accumulation": 4, "steps": 2000,
+            "learning_rate": 0.0003, "min_lr": 0.00003, "warmup": 100,
+            "weight_decay": 0.1, "clip": 1.0, "eval_interval": 100, "eval_batches": 8}
+}

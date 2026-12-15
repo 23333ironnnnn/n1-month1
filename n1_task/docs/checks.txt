@@ -1,0 +1,13 @@
+test_byte_roundtrip (__main__.Checks.test_byte_roundtrip) ... ok
+test_causal_and_positive_leak_control (__main__.Checks.test_causal_and_positive_leak_control) ... ok
+test_generation_and_ablation_initial_states (__main__.Checks.test_generation_and_ablation_initial_states) ... ok
+test_heads_rejected (__main__.Checks.test_heads_rejected) ... ok
+test_norm_and_ce_against_primitives (__main__.Checks.test_norm_and_ce_against_primitives) ... ok
+test_qkv_gradients_and_loss_decrease (__main__.Checks.test_qkv_gradients_and_loss_decrease) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.546s
+
+OK
+causal prefix delta=0.00000000; unmasked delta=2.53249621
+micro overfit loss 5.5451 -> 0.6751
