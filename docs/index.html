@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>TinyStories GPT 训练与消融实验 | 沈欣雨</title>
+<link rel="stylesheet" href="report.css">
+<script defer src="data.js"></script><script defer src="report.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#top">N1 AI School <span>Month 1</span></a>
+<nav aria-label="报告目录"><a href="#experiment">消融实验</a><a href="#method">训练方法</a><a href="#temperature">温度对照</a><a href="#usage">AI 使用</a></nav>
+<a class="pdf" href="report.pdf" target="_blank" rel="noopener">查看报告 PDF</a></div></header>
+<main id="top">
+<div class="intro">
+<div class="byline"><strong>沈欣雨</strong><span>实验与 AI 使用报告</span><time datetime="2026-12-15">2026 年 12 月 15 日</time></div>
+<h1>TinyStories GPT <span>训练与消融实验</span></h1>
+<p>一个小模型怎样学会续写故事？我用同一批训练样本比较了四个版本。训练 2,000 步后，完整模型的验证损失降到 <b>1.1017</b>。去掉残差连接后，损失升至 <b>3.0498</b>，在三次消融中变化最大。</p>
+<div class="reader-links"><a href="https://github.com/23333ironnnnn/n1-month1">项目源码与日志 ↗</a><a href="#materials">复核材料与下载 ↓</a></div>
+</div>
+<section id="experiment" class="chartarea">
+<div class="charttop"><h2>四组模型的验证损失</h2><a href="04_all_runs.png" target="_blank" rel="noopener">查看原始曲线</a></div>
+<div class="plot">
+<div id="graph" role="img" aria-label="四组验证损失曲线。去残差组在第100步后停留在3附近，其余三组继续下降。"><noscript><img src="04_all_runs.png" alt="四组模型的验证损失"></noscript></div>
+<div class="scoreboard"><div class="at"><span>训练步数</span><output id="step" for="slider">2,000</output></div>
+<input type="range" min="0" max="2000" step="100" value="2000" id="slider" aria-label="选择要比较的训练步数">
+<div id="numbers" aria-live="polite">
+<div style="--c:#185bd5">完整模型<strong>1.1017</strong></div>
+<div style="--c:#c54b1a">去掉残差<strong>3.0498</strong></div>
+<div style="--c:#8745b0">去掉层归一化<strong>1.4354</strong></div>
+<div style="--c:#00836e">去掉位置嵌入<strong>1.2166</strong></div>
+</div></div></div>
+<p class="caption">损失越低，预测表现越好。拖动滑块可对比每 100 步的记录。四组使用相同的初始参数、训练顺序和学习率计划，每次只关闭一个组件。</p>
+</section>
+<article>
+<p>图里最明显的差距出现在训练前期。去掉残差连接的模型很快停在 3 附近，其余三组的损失还在下降。残差连接让输入直接加到这一层的计算结果上，给信息和梯度保留一条直接通路。仅凭曲线，还无法断定去掉残差后发生了梯度消失。</p>
+<details><summary>换一批验证样本，结果还一样吗？</summary>
+<p>每次常规评估固定取 8 批。训练结束后，四个模型又在同一组额外抽取的 64 批验证窗口上评估了 32,768 个位置。四组排序保持一致。这次复核沿用了验证集，训练也只有一个种子。</p>
+<table><thead><tr><th>第 2,000 步</th><th>训练损失</th><th>验证损失</th><th>额外验证</th></tr></thead><tbody>
+<tr><th>完整模型</th><td>1.0427</td><td>1.1017</td><td>1.0557</td></tr>
+<tr><th>去掉残差</th><td>3.0838</td><td>3.0498</td><td>3.0619</td></tr>
+<tr><th>去掉层归一化</th><td>1.3910</td><td>1.4354</td><td>1.3927</td></tr>
+<tr><th>去掉位置嵌入</th><td>1.1763</td><td>1.2166</td><td>1.1848</td></tr></tbody></table></details>
+<section id="method"><h2>从“One day”到一次参数更新</h2>
+<p>训练集第一篇故事以“One day”开头。看到 O 要猜 n，看到 On 要猜 e，看到 One 要猜空格。只要把同一段文字错开一格，就有了每个位置的答案。</p>
+<div class="tokens"><span>已读入</span><b>O</b><b>n</b><b>e</b><span>预测目标</span><b>n</b><b>e</b><b>空格</b></div>
+<p>TinyStories 子集包含 2,316 篇训练故事和 640 篇验证故事。两集按整篇文本精确去重，分别取样。相似改写仍可能存在。模型读取 UTF-8 字节，256 个字节值加一个故事结束标记，共 257 种候选。</p>
+<p><strong>模型有 6 层，约 1,089 万个参数。</strong>每个位置的字节向量和位置向量相加，得到 384 维表示。每层有 6 个注意力头，因果遮罩挡住未来位置。最后的线性层给 257 个候选打分，交叉熵衡量模型给正确答案的概率有多高。</p>
+<p>每小批有 4 段，每段 128 个位置。每批损失除以 4 后反向传播，攒满 4 批梯度，AdamW 才更新一次参数。每步有 <strong>4 × 128 × 4 = 2,048 个预测目标</strong>。2,000 步共 4,096,000 个目标，包含重复抽到的文本。</p>
+<details><summary>训练配置、遮罩检查和参数变化</summary>
+<p>训练在 Apple MPS 上进行，随机种子为 2026。前 100 步预热，学习率最高为 0.0003，最后降到 0.00003。验证和续写期间都不更新参数。</p>
+<p>只改动后半段输入，前半段的注意力输出在开启遮罩时保持不变，关闭后最大差约为 2.53。按相同种子重建初值后，第一层查询投影矩阵左上角的参数从约 −0.00913 变为 −0.00047，确认参数发生了变化。</p>
+<a href="01_baseline.png" target="_blank" rel="noopener"><img src="01_baseline.png" alt="完整模型训练和验证曲线，验证损失从5.5954降至1.1017"></a></details>
+<h3>模型实际续写了什么</h3>
+<blockquote lang="en"><strong>Once upon a time</strong>, there was a big small in the sun. He was a shining and sprished. He had a cut</blockquote>
+<p>加粗部分是给定的开头，后面保留了模型的原样输出。验证损失从 5.5954 降到 1.1017，模型能接出常见句式，却仍然写出了“a big small”和“sprished”。这让我想继续检查，模型从前文中用到了哪些信息。</p></section>
+<section id="temperature"><h2>注意力分散后，预测没有稳定改善</h2>
+<p>我原先猜，如果把一部分注意力分给其他位置，模型就有机会用到更多线索，验证损失也会下降。我把 B 组的末层注意力温度从 1 调到 2，让最后一层的分数在 softmax 前再除以 2。生成时的采样温度保持不变。</p>
+<p>在每个随机种子下，两组都从去掉层归一化的模型第 310 步出发，共用同一份初始权重和优化器状态。A 组保持温度 1，B 组使用温度 2。两组再练相同的 50 步，最后比较固定的 128 个验证窗口。</p>
+<table><thead><tr><th>种子</th><th>A 组损失</th><th>B 组损失</th><th>B 减 A</th></tr></thead>
+<tbody><tr><th>2026</th><td>2.25438</td><td>2.26272</td><td class="red">+0.00834</td></tr><tr><th>2027</th><td>2.26085</td><td>2.25716</td><td class="green">−0.00369</td></tr></tbody></table>
+<p>两次实验中，最后一个查询位置的平均最高注意力权重都下降了，分别从 11.32% 降到 8.63%，从 12.14% 降到 9.60%。但验证损失一次升高、一次降低。<strong>把权重分给更多位置，未必能让模型用到更有帮助的线索。</strong></p>
+<p>下一步我想提前挑出必须参考较远线索的题目，增加随机种子，分别检查这些题和普通题的表现。</p>
+<a class="small" href="03_temperature.png" target="_blank" rel="noopener">查看温度实验对照图</a></section>
+<section id="usage"><h2>个人工作与 AI 使用说明</h2>
+<p><strong>我亲自运行了 20 步短测</strong>，修订模型架构手绘图，提出末层注意力温度的预测，并修改 B 组配置。短测每步用一个小批次，共 10,240 个预测目标，主要用来确认流程能跑通。</p>
+<p>我使用 ChatGPT 和 Codex 辅助读写代码、理解训练过程。AI 助手执行了长训练、消融和温度对照实验，整理日志及图表，也协助起草报告和制作此页面。</p>
+<p>本月选读了《Attention Is All You Need》的图 1 和缩放点积注意力部分，以及《Language Models are Unsupervised Multitask Learners》的研究问题和零样本实验设计。</p>
+<h3 id="materials">复核材料</h3><p><a href="https://github.com/23333ironnnnn/n1-month1">在 GitHub 查看代码、数据和训练日志</a></p><p><a href="https://github.com/23333ironnnnn/n1-month1/releases/download/month1-final/Month-One-Submission.zip">下载完整项目包（含模型权重，578 MiB）</a></p>
+<a class="pdf" href="report.pdf" download="沈欣雨-Month1-实验与AI使用报告.pdf">下载两页 PDF</a></section>
+</article>
+</main><footer><div>沈欣雨　 N1 AI School　 Month 1 <a href="#top">回到顶部</a></div></footer></body></html>
